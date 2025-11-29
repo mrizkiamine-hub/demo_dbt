@@ -34,3 +34,12 @@ models:
     # Config indicated by + and applies to all files under models/example/
     example:
       +materialized: view
+
+vars:
+  countries: ["France", "Spain", "Germany", "United States"]
+
+on-run-end:
+  - "{{ auto_test(5) }}"
+  - "{{ auto_test(6) }}"
+
+

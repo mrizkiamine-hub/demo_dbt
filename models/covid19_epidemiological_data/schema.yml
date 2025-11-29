@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: COVID19_Epidemiological_Data     # nom logique utilisé dans dbt
+    description: "Données COVID depuis le marketplace Snowflake."
+    database: COVID19_Epidemiological_Data # nom exact de la DB dans SNF
+    schema: PUBLIC
+    tables:
+      - name: DEMOGRAPHICS
+        description: "Table de démographie COVID."
+models:
+  - name: covid_demographics_enriched
+    description: "Join DEMOGRAPHICS + country codes"
+    columns:
+      - name: COUNTRY_NAME
+        description: "Nom du pays"
+        tests:
+          - usa_present
