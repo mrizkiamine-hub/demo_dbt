@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: music_raw          
+    database: DEMO
+    schema: PUBLIC
+    tables:
+      - name: ALBUM
+      - name: ARTIST
+      - name: GENRE
+      - name: MEDIATYPE
+      - name: PLAYLIST
+      - name: PLAYLISTTRACK
+      - name: TRACK

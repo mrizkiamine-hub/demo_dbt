@@ -31,15 +31,18 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   demo_dbt:
-    # Config indicated by + and applies to all files under models/example/
     example:
       +materialized: view
+      +tags:
+        - tag_random
+      +query_tag: 'example_tag'
+
 
 vars:
   countries: ["France", "Spain", "Germany", "United States"]
 
-on-run-end:
-  - "{{ auto_test(5) }}"
-  - "{{ auto_test(6) }}"
+# on-run-end:
+  #- "{{ auto_test(5) }}"
+  #- "{{ auto_test(6) }}"
 
 

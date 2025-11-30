@@ -1,4 +1,3 @@
-
 version: 2
 
 models:
@@ -7,16 +6,16 @@ models:
     columns:
       - name: id
         description: "The primary key for this table"
-        data_tests:
+        tests:
           - unique
           - not_null
-              
 
   - name: my_second_dbt_model
     description: "A starter dbt model"
     columns:
       - name: id
         description: "The primary key for this table"
-        data_tests:
-          - unique
+        tests:
+          - unique:
+              tags: ['unique']    # ⚠️ tag sur CE test uniquement
           - not_null
